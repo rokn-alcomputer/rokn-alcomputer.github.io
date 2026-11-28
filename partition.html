@@ -1,0 +1,46 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>إزاي تقلّص بارتيشن وتزوّد بارتيشن تاني وتكبّر حجمه في ويندوز (إدارة الأقراص) | ركن الكمبيوتر</title><meta name="description" content="شرح تقليص بارتيشن (Shrink) وزيادة بارتيشن (Extend) ونقل مساحة من بارتيشن لبارتيشن تاني بأدوات ويندوز، وليه Extend Volume بيبقى رمادي. مع الأوامر والمصادر الرسمية من مايكروسوفت."><link rel="stylesheet" href="style.css"></head><body><header><h1>ركن الكمبيوتر</h1><p>شروحات برامج الكمبيوتر خطوة بخطوة</p><nav><a href='index.html'>الرئيسية</a><a href='deep-freeze.html'>Deep Freeze</a><a href='windows-11.html'>ويندوز 11</a><a href='speed-up-windows.html'>تسريع ويندوز</a><a href='bootable-usb.html'>فلاشة بوت</a><a href='windows-security.html'>أمان Windows</a><a href='file-backup.html'>نسخ احتياطي</a><a href='reset-pc.html'>ريست ويندوز</a><a href='storage.html'>مساحة الهارد</a><a href='startup-repair.html'>إصلاح التشغيل</a><a href='windows-dvd.html'>اسطوانة ويندوز</a><a href='desktop-settings.html'>سطح المكتب</a><a href='blue-screen.html'>الشاشة الزرقاء</a><a href='powertoys.html'>باور تويز</a><a href='rufus.html'>روفوس</a><a href='pazera.html'>Pazera</a><a href='anydesk.html'>AnyDesk</a><a href='obs.html'>OBS</a><a href='clipchamp.html'>كليب تشامب</a><a href='windows-sandbox.html'>ساندبوكس</a><a href='hasleo.html'>Hasleo</a><a href='gadgetpack.html'>جادجتس</a><a href='partition.html'>بارتيشن</a><a href="https://www.youtube.com/channel/UC3_amhonsFHaeBVZHSjoHzA" target="_blank" rel="noopener">قناة يوتيوب</a></nav></header><main>
+<h2>إزاي تقلّص بارتيشن وتزوّد بارتيشن تاني وتكبّر حجمه في ويندوز (إدارة الأقراص)</h2>
+<div class="video"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/tJqUy3xRE3k" title="شرح تقليص وزيادة البارتيشن في ويندوز" allowfullscreen></iframe></div>
+<div class="card"><p>لو الشرح فادك: لايك وشير للفيديو، واشترك في القناة.</p><a class="btn" href="https://www.youtube.com/channel/UC3_amhonsFHaeBVZHSjoHzA" target="_blank" rel="noopener">اشترك في القناة</a></div>
+<div class="card"><h2>الفكرة في سطرين</h2><ul>
+<li>إدارة الأقراص (Disk Management) في ويندوز بتخليك تقلّص بارتيشن وتزوّد بارتيشن من غير برنامج خارجي.</li>
+<li>مفيش زرار بينقل مساحة من بارتيشن لبارتيشن تاني في خطوة واحدة. الشرح تحت بيوضح الحالات التلاتة بصراحة.</li>
+<li>خد نسخة احتياطية من ملفاتك المهمة قبل أي تعديل.</li></ul></div>
+<div class="card"><h2>١) تقليص بارتيشن (Shrink Volume)</h2><ol>
+<li>افتح إدارة الأقراص: زرار يمين على ابدأ ثم إدارة الأقراص، أو اكتب diskmgmt.msc في البحث وشغّلها كمسؤول.</li>
+<li>زرار يمين على البارتيشن اللي عايز تقتطع منه، واختار Shrink Volume.</li>
+<li>اكتب المقدار بالميجابايت (كل 1024 ميجا تقريبًا جيجا، يعني 10 جيجا حوالي 10240 ميجا) ودوس Shrink.</li>
+<li>هيظهر شريط أسود اسمه Unallocated، وده المساحة الفاضية اللي طلعت من البارتيشن.</li></ol>
+<p>التقليص بيشتغل على بارتيشنات NTFS أو اللي من غير نظام ملفات. ولو فيه ملفات ثابتة زي ملف الصفحات (pagefile) أو النسخ الظلية، أقصى مساحة تقدر تقتطعها بتتحدد عندها.</p></div>
+<div class="card"><h2>تقليص بالأوامر (diskpart)</h2><ul>
+<li><b>diskpart</b> — افتح موجه الأوامر كمسؤول واكتب الأمر ده.</li>
+<li><b>list volume</b> — بيعرض البارتيشنات وأرقامها.</li>
+<li><b>select volume 1</b> — اختار البارتيشن (غيّر الرقم 1 لرقم البارتيشن عندك).</li>
+<li><b>shrink desired=10240</b> — بيقلّص حوالي 10 جيجا (الرقم بالميجابايت).</li></ul></div>
+<div class="card"><h2>٢) زيادة بارتيشن (Extend Volume)</h2><ol>
+<li>زرار يمين على البارتيشن اللي عايز تكبّره، واختار Extend Volume.</li>
+<li>دوس Next، واختار المساحة (الافتراضي كل المساحة المتاحة)، وبعدها Next ثم Finish.</li></ol>
+<p>شروط الزيادة حسب مايكروسوفت: المساحة الفاضية (Unallocated) لازم تبقى ملاصقة للبارتيشن من اليمين، وعلى نفس الهارد، والبارتيشن NTFS أو ReFS. لو الهارد أكبر من 2 تيرابايت لازم يكون GPT.</p>
+<p>وبـ PowerShell (كمسؤول):</p>
+<ul><li><b dir="ltr">$size = (Get-PartitionSupportedSize -DriveLetter C)</b></li><li><b dir="ltr">Resize-Partition -DriveLetter C -Size $size.SizeMax</b></li></ul></div>
+<div class="card"><h2>ليه Extend Volume رمادي؟</h2><ul>
+<li>غالبًا المساحة الفاضية مش ملاصقة للبارتيشن: فيه بارتيشن تاني واقف بينهم.</li>
+<li>التقليص بيطلّع المساحة من آخر البارتيشن اللي قلّصته، مش جنب بارتيشن تاني.</li>
+<li>لو بتقلّص D وعايز تزوّد C، المساحة هتبقى بعد D، وC مش هيشوفها.</li></ul></div>
+<div class="card"><h2>٣) نقل مساحة من بارتيشن لبارتيشن تاني</h2><p>الحل الرسمي من مايكروسوفت لما يكون فيه بارتيشن في النص:</p><ol>
+<li>انسخ كل ملفات البارتيشن اللي في النص (مثلًا D) لمكان تاني، هارد تاني أو فلاشة.</li>
+<li>امسح بارتيشن D من إدارة الأقراص. ⚠️ ده بيمسح كل اللي عليه، فتأكد إن ملفاتك اتنسخت الأول.</li>
+<li>زوّد C في المساحة الفاضية بـ Extend Volume.</li>
+<li>اعمل بارتيشن جديد بالمساحة اللي فاضلت، ورجّع ملفاتك.</li></ol>
+<p>بارتيشن النظام والإقلاع مينفعش تمسحه. وفيه برامج خارجية بتنقل البارتيشنات من غير مسح بيانات، بس دي مش من ويندوز.</p></div>
+<div class="card"><h2>الأوامر</h2><ul>
+<li><b>diskmgmt.msc</b> — بيفتح إدارة الأقراص.</li>
+<li><b>diskpart</b> — أداة الأوامر لإدارة الأقراص والبارتيشنات.</li></ul></div>
+<div class="card"><h2>الروابط</h2><ul>
+<li>تقليص بارتيشن (مايكروسوفت):<br><a style="word-break:break-all" href="https://learn.microsoft.com/en-us/windows-server/storage/disk-management/shrink-a-basic-volume" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/windows-server/storage/disk-management/shrink-a-basic-volume</a></li>
+<li>زيادة بارتيشن (مايكروسوفت):<br><a style="word-break:break-all" href="https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume</a></li>
+<li>لو Extend Volume مش شغال (مايكروسوفت):<br><a style="word-break:break-all" href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/cant-extend-c-drive-volume" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/cant-extend-c-drive-volume</a></li>
+</ul></div>
+<div class="card"><p>التعليق الصوتي في الفيديو ده صوت اصطناعي (TTS) بلهجة مصرية.</p></div>
+</main><main><footer>© ركن الكمبيوتر · <a href="https://www.youtube.com/channel/UC3_amhonsFHaeBVZHSjoHzA" target="_blank" rel="noopener">اشترك في القناة على يوتيوب</a></footer><script data-goatcounter='https://rokn-alcomputer.goatcounter.com/count' async src='//gc.zgo.at/count.js'></script></body></html>
